@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://greendalegym.vercel.app/sitemap.xml
