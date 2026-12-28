@@ -1,0 +1,164 @@
+/* ===== SERVICE PAGE ===== */
+.service__hero::before { content: "SERVICES"; }
+
+
+.prog__hero {
+  background-image: url(/Code/Fitclub_25-07-23-main/assets/c1.jpg);
+  background-size: cover;
+  height: auto;
+  border-radius: 8px;
+  position: relative;
+  padding-top: 4rem;
+  text-align: center;
+}
+.prog__hero::before {
+  content: "PROGRAMS";
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10rem;
+  font-weight: 700;
+  color: var(--white);
+  opacity: 0.05;
+  white-space: nowrap;
+  z-index: -1;
+}
+.prog__blur { top: 2rem; right: 10%; }
+.prog__hero h4 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+.prog__hero h1 {
+  max-width: 800px;
+  margin: 0 auto 1rem;
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--white);
+}
+.prog__hero h1 span {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px var(--white);
+}
+.prog__hero p {
+  max-width: 650px;
+  margin: 0 auto 2rem;
+  color: var(--text-light);
+}
+
+/* Service cards */
+.svc__grid {
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.svc__card {
+  padding: 2rem;
+  background-color: var(--primary-color-light);
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+.svc__card.reveal {
+  transition: opacity 1.1s ease, transform 0.8s ease, background 0.3s, border-color 0.3s;
+}
+.svc__card:hover {
+  background-color: var(--primary-color-extra-light);
+  border-color: var(--secondary-color);
+}
+.svc__card > span {
+  display: inline-block;
+  padding: 2px 9px;
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  color: var(--white);
+  background-color: var(--secondary-color-dark);
+  border-radius: 5px;
+}
+.svc__card h3 { margin-bottom: 0.5rem; font-size: 1.3rem; font-weight: 600; color: var(--white); }
+.svc__card p { margin-bottom: 1rem; color: var(--text-light); }
+.svc__card a { color: var(--white); transition: 0.3s; }
+.svc__card a:hover { color: var(--secondary-color); }
+
+/* Image + text split */
+.svc__split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+.svc__img img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+.svc__text .section__header { text-align: left; }
+.svc__text > p { margin-bottom: 1.5rem; color: var(--text-light); }
+.svc__text ul { margin-bottom: 2rem; list-style: none; }
+.svc__text li { margin-bottom: 0.7rem; color: var(--white); }
+.svc__text li i { margin-right: 0.5rem; font-size: 1.2rem; color: var(--secondary-color); }
+
+/* Plan comparison table */
+.svc__tablewrap { margin-top: 3rem; overflow-x: auto; }
+.svc__table { width: 100%; min-width: 520px; border-collapse: collapse; text-align: center; }
+.svc__table th,
+.svc__table td { padding: 1rem; border-bottom: 1px solid var(--primary-color-extra-light); }
+.svc__table th { font-weight: 600; color: var(--white); background: var(--primary-color-light); }
+.svc__table th:first-child,
+.svc__table td:first-child { text-align: left; color: var(--white); }
+.svc__table td i { font-size: 1.4rem; }
+.svc__table .yes { color: var(--secondary-color); }
+.svc__table .no { color: #555; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* FAQ */
+.faq { max-width: 800px; margin: 3rem auto 0; }
+.faq details {
+  margin-bottom: 0.8rem;
+  background: var(--primary-color-light);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+.faq details[open] { border-color: var(--secondary-color); }
+.faq summary {
+  padding: 1.1rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+  transition: transform 0.3s;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 1.4rem 1.2rem; color: var(--text-light); }
+
+/* Responsive */
+@media (width < 900px) {
+  .svc__grid { grid-template-columns: repeat(2, 1fr); }
+  .svc__split { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (width < 600px) {
+  .svc__grid { grid-template-columns: 1fr; }
+}

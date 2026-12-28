@@ -1,0 +1,129 @@
+/* ===== MODALS (JOIN FORM + BMI) ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 2000;
+}
+.modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  color: #fff;
+  background: var(--primary-color-light, #222);
+  border: 2px solid var(--secondary-color, #ffd700);
+  border-radius: 10px;
+  transform: translateY(20px);
+  transition: 0.3s;
+}
+.modal.open .modal__box {
+  transform: none;
+}
+.modal__box h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+.modal__sub {
+  margin-bottom: 1.5rem;
+  color: #cfcfcf;
+  font-size: 0.95rem;
+}
+.modal__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  font-size: 2rem;
+  line-height: 1;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.modal__close:hover {
+  color: var(--secondary-color, #ffd700);
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+.field label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  color: #fff;
+  background: #000;
+  border: 1px solid #424242;
+  border-radius: 5px;
+  outline: none;
+}
+.field input:focus,
+.field select:focus {
+  border-color: var(--secondary-color, #cfb000);
+}
+.field.invalid input {
+  border-color: #ddbc00;
+}
+.err {
+  display: block;
+  min-height: 1em;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #ffd700;
+}
+
+.modal__submit {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--secondary-color, #ffd700);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.modal__submit:hover {
+  background: var(--secondary-color-dark, #cfb000);
+}
+
+.modal__done {
+  padding: 1rem 0;
+  text-align: center;
+  line-height: 1.6;
+}
+.bmi__result {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  text-align: center;
+  line-height: 1.6;
+  background: #000;
+  border-radius: 8px;
+}
+.bmi__result strong {
+  font-size: 2rem;
+  color: var(--secondary-color, #ffd700);
+}
+.bmi__note {
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  color: #999;
+}

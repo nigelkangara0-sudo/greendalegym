@@ -1,0 +1,27 @@
+/* ===== EXPLORE SLIDER ===== */
+.explore__grid {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.explore__grid::-webkit-scrollbar { display: none; }
+.explore__card {
+  flex: 0 0 calc((100% - 4rem) / 3);
+  scroll-snap-align: start;
+}
+@media (width < 900px) {
+  .explore__grid { gap: 1rem; }
+  .explore__card { flex-basis: calc((100% - 1rem) / 2); }
+}
+@media (width < 600px) {
+  .explore__card { flex-basis: 100%; }
+}
+
+/* ===== REVIEW SLIDER FADE ===== */
+.review__content > p,
+.review__member { transition: opacity 0.3s; }
+.review__content > p.swap,
+.review__member.swap { opacity: 0; }

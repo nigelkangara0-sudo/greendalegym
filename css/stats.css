@@ -1,0 +1,24 @@
+/* ===== STATS / COUNTERS ===== */
+.stats__container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-block: 3rem;
+  text-align: center;
+}
+.stat h3 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--secondary-color, #ffd700);
+}
+.stat p {
+  color: var(--text-light, #f7fafc);
+}
+@media (width < 600px) {
+  .stats__container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat h3 {
+    font-size: 2.2rem;
+  }
+}
